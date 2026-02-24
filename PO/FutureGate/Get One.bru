@@ -1,0 +1,15 @@
+meta {
+  name: Get One
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{PO_HOST}}RESTAdapter/FG/DeliveryNotification
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{PO_TOKEN}}
+}

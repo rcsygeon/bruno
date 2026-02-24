@@ -1,0 +1,29 @@
+meta {
+  name: GetToken
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{PO_HOST}}RESTAdapter/OAuthServer
+  body: formUrlEncoded
+  auth: none
+}
+
+body:form-urlencoded {
+  grant_type: client_credentials
+  client_id: {{PO_CLIENT_ID}}
+  client_secret: {{PO_CLIENT_SECRET}}
+}
+
+body:multipart-form {
+  grant_type: client_credentials
+  client_id: {{PO_CLIENT_ID}}
+  client_secret: {{PO_CLIENT_SECRET}}
+  ~scope: sap_integracja
+}
+
+script:post-response {
+    let data = res.getBody();
+    let token = bru.setEnvVar("PO_TOKEN",data.access_token)
+}
